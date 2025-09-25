@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Book Library</title>
+    <!-- Google Fonts - Inter & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2eTDRq2p3dGzK/I+pWbU8r9t+1JjGg/jB4dF52ZgK8/cQyK/lEaYyP3g==" crossorigin="anonymous" referrerpolicy="no-referrer"
+    />
+    <!-- CSS Links-->
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/bootstrap.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/style.css') }}">
+</head>
+
+<body>
+    <div id="custom-alert" class="custom-alert"></div>
+
+    <div id="app-container"></div>
+
+    <!-- Add Book Modal (admin only) -->
+    <div class="modal fade" id="addBookModal" tabindex="-1" aria-labelledby="addBookModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="addBookModalLabel">Add New Book</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <form id="add-book-form">
+                        <div class="mb-3">
+                            <label for="book-title" class="form-label">Book Title</label>
+                            <input type="text" class="form-control" id="book-title" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="book-author" class="form-label">Author</label>
+                            <input type="text" class="form-control" id="book-author" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="book-category" class="form-label">Category</label>
+                            <select class="form-select" id="book-category" required>
+                                <option value="" disabled selected>Select Category</option>
+                                <option value="Fiction">Fiction</option>
+                                <option value="Non-Fiction">Non-Fiction</option>
+                                <option value="Science Fiction">Science Fiction</option>
+                                <option value="Fantasy">Fantasy</option>
+                                <option value="Mystery">Mystery</option>
+                                <option value="Biography">Biography</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="book-cover-file" class="form-label">Book Cover Image</label>
+                            <input type="file" class="form-control" id="book-cover-file" accept="image/*">
+                        </div>
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary btn-add">Save Book</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Borrow Modal (used when logged-in user borrows a book) -->
+    <div class="modal fade" id="borrowModal" tabindex="-1" aria-labelledby="borrowModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="borrowModalLabel">Borrow Book</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <h6 id="borrow-book-title" class="fw-bold"></h6>
+                    <form id="borrow-book-form">
+                        <!-- for logged-in user, we only confirm -->
+                        <p id="borrow-confirm-text" class="mb-3"></p>
+                        <div class="d-grid mt-2">
+                            <button type="submit" class="btn btn-primary btn-add">Confirm Borrow</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row align-items-center text-center text-md-start">
+                <div class="col-md-6 mb-2 mb-md-0 copyright">
+                    &copy; 2025 Made by <a target="_blank" href="https://somy.vercel.app/">Somy</a>
+                </div>
+
+                <div class="col-md-6 d-flex justify-content-center justify-content-md-end">
+                    <ul class="social-links list-unstyled d-flex gap-3 mb-0">
+                        <li><a href="https://www.instagram.com/m_souman.07/" target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
+                        <li><a href="https://www.facebook.com/souman.07/" target="_blank"><i class="fa-brands fa-facebook"></i></a></li>
+                        <li><a href="https://x.com/MuhammadSouman1" target="_blank"><i class="fa-brands fa-x-twitter"></i></a></li>
+                        <li><a href="https://www.linkedin.com/in/muhammad-souman-057705230/" target="_blank"><i class="fa-brands fa-linkedin"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Links -->
+    <script src="{{ url_for('static', filename='assets/js/bootstrap.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/js/script.js') }}"></script>
+</body>
+
+</html>

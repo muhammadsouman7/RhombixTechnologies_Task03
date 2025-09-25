@@ -1,0 +1,301 @@
+:root {
+    --primary-color: #5A67D8;
+    /* A deep, calming blue */
+    --primary-light: #7488F4;
+    --secondary-color: #A0AEC0;
+    /* A soft grey */
+    --accent-color: #48BB78;
+    /* A vibrant green for accents */
+    --background-color: #F7FAFC;
+    /* A light, clean background */
+    --card-background: #ffffff;
+    /* Pure white for cards */
+    --text-color: #2D3748;
+    /* Dark grey for readability */
+    --muted-text-color: #718096;
+    /* Lighter grey for secondary text */
+    --danger-color: #E53E3E;
+    /* Red for warnings/errors */
+    --border-color: #E2E8F0;
+    /* Subtle border color */
+    --font-main: 'Inter', sans-serif;
+    --font-heading: 'Poppins', sans-serif;
+}
+
+
+/* General Body & Typography */
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1,
+h5,
+.navbar-brand {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+
+/* Modern Navbar Styling */
+
+.navbar {
+    background-color: var(--card-background);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+
+/* Search Input Styling */
+
+.search-input {
+    border-radius: 9999px;
+    border: 1px solid var(--border-color);
+    padding: 0.75rem 1.5rem;
+    transition: all 0.3s ease;
+    background-color: var(--background-color);
+}
+
+.search-input:focus {
+    box-shadow: 0 0 0 3px rgba(90, 103, 216, 0.2);
+    border-color: var(--primary-color);
+    background-color: var(--card-background);
+}
+
+
+/* Card Component Styling */
+
+.book-card {
+    background-color: var(--card-background);
+    border-radius: 1rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    overflow: hidden;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.book-card-cover {
+    width: 100%;
+    height: auto;
+    /* Changed from fixed height */
+    object-fit: contain;
+    /* Changed from 'cover' */
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem;
+    max-height: 250px;
+}
+
+.book-card .card-body {
+    flex-grow: 1;
+}
+
+.book-card .badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.4em 0.8em;
+    background-color: var(--secondary-color);
+    color: #ffffff;
+}
+
+
+/* Buttons & Forms */
+
+.btn-add,
+.btn-refresh,
+.btn-login,
+.btn-logout {
+    margin-inline: 10px;
+    background-color: var(--primary-color);
+    border: none;
+    padding: 5px 30px;
+    font-weight: 600;
+    border-radius: 9999px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.btn-add:hover,
+.btn-refresh:hover,
+.btn-login:hover,
+.btn-logout:hover {
+    background-color: var(--primary-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-borrow {
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    border-radius: 9999px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.btn-borrow:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-return {
+    background-color: var(--danger-color);
+    border: 1px solid var(--danger-color);
+    color: white;
+    border-radius: 9999px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.btn-return:hover {
+    background-color: #c53030;
+}
+
+.btn-remove {
+    border: 1px solid var(--danger-color);
+    color: var(--danger-color);
+    border-radius: 9999px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.btn-remove:hover {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.modal-content {
+    border-radius: 1rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+    border: none;
+}
+
+.form-control,
+.form-select {
+    border-radius: 0.5rem;
+}
+
+.category-pill {
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+    border: 1px solid transparent;
+    font-weight: 500;
+}
+
+.category-pill:hover {
+    transform: translateY(-2px);
+}
+
+.category-pill.active {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+}
+
+
+/* Custom Alert Message */
+
+.custom-alert {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1050;
+    background-color: var(--accent-color);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.5s ease-out, fadeOut 0.5s ease-in 2.5s forwards;
+    display: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+        display: none;
+    }
+}
+
+footer {
+    background-color: var(--card-background);
+    margin-top: 20px;
+    padding: 10px 0;
+    box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1);
+    color: var(--text-color);
+    width: 100%;
+}
+
+.copyright {
+    font-size: 1.1rem;
+}
+
+.copyright a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: bold;
+    transition: color ease-in-out 0.3s;
+}
+
+.copyright a:hover {
+    color: var(--accent-color);
+}
+
+.social-links li a {
+    display: inline-block;
+    color: var(--text-color);
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-links li a:hover {
+    transform: translateY(-2px);
+}
+
+
+/* Responsive adjustments */
+
+@media (max-width: 768px) {
+    .navbar .d-flex {
+        width: auto !important;
+        margin-left: 0 !important;
+        flex-grow: 1;
+    }
+    .navbar .btn-add {
+        padding: 0.5rem 1rem;
+    }
+    .navbar-collapse {
+        margin-top: 1rem;
+    }
+    .navbar-nav .nav-item {
+        margin-bottom: 0.5rem;
+    }
+    .footer .row {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
